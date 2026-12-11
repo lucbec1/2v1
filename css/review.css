@@ -1,0 +1,67 @@
+/* Design-Review 10.12. (PC zuerst). Wird von js/tooltip.js hinter die letzte Stildatei gehängt.
+   Ziel: ruhiger, übersichtlicher, eine Typo-Hierarchie für alle Reiter, Rosé nur für Handlungen und Auswahl. */
+
+/* 1 Seitentitel: in allen Reitern gleich groß (vorher 24 px in Bibliothek, bis 40 px in Einheiten/Wissen) */
+@media(min-width:901px){
+  .head h1, .bib-side .head h1, .wz-d .head h1{font-size:28px;font-weight:700;letter-spacing:-.015em;line-height:1.15}
+  .head{margin-bottom:16px;min-height:44px;align-items:center}
+  .wz-d .head{align-items:flex-end}
+  .head .tf-count{font-size:15px;font-weight:500;color:var(--mid);margin-left:4px}
+}
+
+/* 2 Seitenleiste: Screenshot und Sicherung als ruhige, beschriftete Zeilen statt rosa Fläche ohne Text */
+@media(min-width:901px){
+  .top .gshot{grid-column:1/-1;display:flex;justify-content:flex-start;gap:10px;padding:0 10px;height:38px;border-radius:8px;
+    background:transparent;color:var(--ink-2);border:1px solid transparent;font:500 14px var(--font);box-shadow:none}
+  .top .gshot:hover{background:var(--bg);border-color:var(--line);filter:none;box-shadow:none;color:var(--ink)}
+  .top .gshot svg{width:18px;height:18px}
+  .top label.gshot{margin-top:6px}
+  .top label.gshot::after{content:'Screenshot'}
+  .top .gsave::after{content:'Sicherung'}
+  nav a{font-size:14.5px}
+}
+
+/* 3 Bibliothek, Detail rechts: erst Titel, dann Zeichnung (vorher füllte die Zeichnung den ganzen Bildschirm, der Titel stand darunter) */
+@media(min-width:1100px){
+  .bib-pane .bib-d{display:flex;flex-direction:column;gap:14px;padding:20px 22px 24px}
+  .bib-pane .bib-dr{display:contents}
+  .bib-pane .bib-dl{order:1;display:grid;gap:10px}
+  .bib-pane .bib-dr>*{order:2}
+  .bib-pane .bib-dr>.bib-tz{order:0;padding-right:0}
+  .bib-pane .bib-d .board .dg-view, .bib-pane .bib-d .board svg{max-height:min(40vh,400px)}
+  .bib-pane .bib-dl .row{gap:6px}
+  .bib-pane .bib-dl .row .ghost{min-height:34px;padding:6px 12px;font-size:13.5px}
+}
+/* Titel wirkt wie eine Überschrift, wird beim Darüberfahren/Fokus als Feld sichtbar */
+.bib-pane .bib-title, .bib-dlg .bib-title{border-color:transparent;background:transparent;padding:4px 8px;margin-left:-8px;font-size:22px;font-weight:700;letter-spacing:-.01em}
+.bib-pane .bib-title:hover, .bib-dlg .bib-title:hover{border-color:var(--line)}
+.bib-pane .bib-title:focus, .bib-dlg .bib-title:focus{border-color:var(--acc);background:var(--bg)}
+
+/* 4 Bibliothek, Liste: gewählte Form klar erkennbar (wie Inhaltsverzeichnis in Wissen) */
+.bib-li.on{background:var(--bg);border-color:var(--line);box-shadow:inset 3px 0 0 var(--ink)}
+.bib-li.on .bib-lt b, .bib-li.on .bib-lt strong{color:var(--ink)}
+
+/* 5 Einheiten: Karten mit feiner Linie wie überall (vorher 2 px), Wozu-Chips kompakter */
+.ucard{border-width:1px;transition:border-color .15s}
+.ucard:hover{border-color:var(--line-strong)}
+@media(min-width:901px){
+  #v-einheiten .ws .panel .chip{min-height:32px;padding:5px 11px;font-size:13px;font-weight:500}
+  #v-einheiten .ws .panel .row{gap:6px}
+}
+
+/* 6 Wissen: Skizzen der Grundsituationen nicht größer als nötig (vorher große leere Fläche mit 3 Punkten) */
+.wz-d .wz-skizze{display:grid;place-items:center}
+.wz-d .wz-skizze svg{max-height:190px;width:auto;max-width:100%}
+
+/* 7 Breite Bildschirme: Inhalt mittig statt links mit leerem Rand rechts */
+@media(min-width:1600px){
+  main{margin:0 auto}
+}
+
+/* 8 Kleine Vorschaubilder (Einheiten, Formauswahl): ohne Mini-Feld, wie in der Bibliotheksliste */
+.uth g.dg-mini, .uth2 g.dg-mini, .pcard g.dg-mini, .rb-row g.dg-mini{display:none}
+
+/* 9 Gesperrter Hauptknopf (z. B. „Szene lesen“ ohne Eingabe): leichte Fläche statt grauem Balken, sonst wirkt er wie die wichtigste Fläche der Seite */
+.go[disabled], .go.wartet{background:var(--soft);color:var(--mid);box-shadow:inset 0 0 0 1px var(--line)}
+.go[disabled]{cursor:not-allowed}
+.go.wartet:hover{color:var(--ink);box-shadow:inset 0 0 0 1px var(--line-strong);filter:none}

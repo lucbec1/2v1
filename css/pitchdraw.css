@@ -1,0 +1,37 @@
+/* Zeichnungseditor (js/pitchdraw.js): Leisten, Griffe, Handy-Ansicht. Wird von pitchdraw.js eingehängt. */
+.dg-ed{ container-type: inline-size; }
+.dg-tb{ display: flex; flex-direction: column; gap: 8px; }
+.dg-b{ touch-action: manipulation; }
+.dg-more-b{ display: none !important; }
+.dg-hint{ display: block; margin: 0; padding: 0 6px 4px; font-size: 12px; color: var(--text-secondary); min-height: 1.3em; }
+.dg-grp:empty{ display: none; }
+.dg-canvas .dg-rot{ cursor: grab; }
+.dg-canvas .dg-it:hover{ filter: drop-shadow(0 0 .6px #2F2A2D); }
+.dg-canvas[data-tool="line"] .dg-it:hover, .dg-canvas[data-tool="dash"] .dg-it:hover{ cursor: crosshair; }
+.dg-kbd{ font: 600 10px var(--font, sans-serif); color: var(--text-secondary); margin-left: 2px; }
+/* Ganze Drittel komplett im Fenster: Breite folgt der verfügbaren Höhe (Seitenverhältnis kommt aus pitchdraw.js) */
+.dg-ed svg.dg-canvas{ width: min(100%, calc(max(320px, 100dvh - 230px) * var(--dg-ar, 1))) !important; max-height: none !important; margin: 0 auto; }
+
+/* Handy / schmaler Bereich: fingergroße Knöpfe, Eigenschaften nur passend zum Werkzeug, Feld hinter „Mehr“ */
+@container (max-width: 640px) {
+  .dg-ed .dg-tb{ position: sticky; top: 0; z-index: 3; gap: 6px; padding: 4px 0 6px; background: var(--card, #fff); }
+  .dg-ed .dg-bar{ gap: 4px; }
+  .dg-ed .dg-grp{ border: 0; padding: 0; background: transparent; gap: 4px; }
+  .dg-ed .dg-b{ width: 40px; height: 40px; }
+  .dg-ed .dg-pb{ width: auto; padding: 0 8px; }
+  .dg-ed .dg-b.on{ background: color-mix(in srgb, var(--accent) 14%, transparent); }
+  .dg-ed .dg-bar-tools .dg-grp + .dg-grp{ padding-left: 4px; border-left: 1px solid var(--border); border-radius: 0; }
+  .dg-ed .dg-bar-ctx{ flex-wrap: nowrap; overflow-x: auto; min-height: 40px; scrollbar-width: none; }
+  .dg-ed .dg-bar-ctx .dg-g-akt .dg-b:disabled{ display: none; }
+  .dg-ed:not([data-farbe]) .dg-g-farbe,
+  .dg-ed:not([data-groesse]) .dg-g-groesse,
+  .dg-ed:not([data-pfeil]) .dg-k-pfeil{ display: none; }
+  .dg-ed .dg-g-immer{ margin-left: auto; }
+  .dg-ed .dg-more-b{ display: inline-flex !important; }
+  .dg-ed .dg-bar-feld{ display: none; }
+  .dg-ed.dg-mehr .dg-bar-feld{ display: flex; }
+  .dg-ed .dg-hint{ display: block; }
+  .dg-ed .dg-kbd{ display: none; }
+  /* Ganze Drittel immer komplett unter der Leiste sichtbar; links/rechts bleibt Platz zum Scrollen */
+  .dg-ed svg.dg-canvas{ width: min(100%, calc(max(300px, 100dvh - 300px) * var(--dg-ar, 1))) !important; max-height: none !important; margin: 0 auto; }
+}

@@ -1,0 +1,6 @@
+.DS_Store
+node_modules/
+*.log
+# DB-Daten gehören nicht ins Repo
+sicherung*.json
+export*/

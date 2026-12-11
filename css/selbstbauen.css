@@ -1,0 +1,65 @@
+/* „Selbst bauen“ (10.12.2026): Form von Hand anlegen. Eigene Datei, damit components.css/app.css unberührt bleiben. */
+.sb-modus-bar{display:flex;justify-content:flex-start;margin:0 0 16px}
+.sb-modus-bar .seg{width:fit-content}
+.sb{display:grid;gap:16px;max-width:1320px}
+.sb-sec{background:var(--bg);border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(14px,2vw,20px);display:grid;gap:14px;align-content:start}
+.sb-sec h2{margin:0;font-size:16px;font-weight:700;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.sb-sec h2 .opt, .sb .lbl .opt{font-weight:500;color:var(--mid);font-size:12.5px;border:0;padding:0;min-height:0;background:none}
+.sb .grp>.lbl+.row, .sb .grp .row+.lbl{margin-top:2px}
+.sb .grp .lbl:not(:first-child){margin-top:6px}
+
+/* Start-Leiste */
+.sb-start{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:var(--r-lg);padding:10px 14px}
+.sb-start>.lbl{margin-right:4px}
+.sb-start .ghost.on{border-color:var(--acc);color:var(--acc-ink)}
+.sb-start .ghost.armed{border-color:var(--no);color:var(--no)}
+.sb-start .ghost[disabled]{opacity:.45;cursor:not-allowed}
+.sb-such{flex-basis:100%;display:grid;gap:8px;margin-top:4px}
+.sb-such input[type=search]{width:min(100%,440px);font:15px var(--font);border:1.5px solid var(--line);border-radius:12px;padding:9px 12px}
+.sb-treffer{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px}
+.sb-treffer button{width:100%;display:flex;gap:10px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:6px 10px 6px 6px;cursor:pointer;font:600 13.5px var(--font);color:var(--ink)}
+.sb-treffer button:hover{border-color:var(--acc);color:var(--acc-ink)}
+.sb-treffer small{display:block;font-weight:500;color:var(--mid);font-size:12px}
+.sb-th{flex:none;width:56px;height:42px;border-radius:6px;background:var(--pitch);overflow:hidden;display:block}
+.sb-th svg{width:100%;height:100%;display:block}
+
+/* Zwei Spalten am PC: Zeichnung links (mitlaufend), Felder rechts */
+.sb-grid{display:grid;gap:16px;align-items:start}
+.sb-rechts{display:grid;gap:16px;min-width:0}
+.sb-links{min-width:0}
+@media (min-width:1100px){
+  .sb-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+  .sb-links{position:sticky;top:12px}
+  .sb-zeichnung .dg-ed svg.dg-canvas{width:min(100%, calc(max(320px, 100dvh - 300px) * var(--dg-ar, 1))) !important}
+}
+.sb-2{display:grid;gap:14px 18px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.sb-goals .chip{min-height:34px;padding:5px 11px;font-size:13px}
+.sb select{font:500 14px var(--font);border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);color:var(--ink);min-height:40px;max-width:320px}
+
+/* Zähler */
+.sb-cnts{gap:12px;align-items:center;flex-wrap:wrap;width:fit-content;padding:2px}
+.sb-cnt{border:1px solid var(--line);border-radius:var(--r-pill);padding:4px 5px 4px 12px;gap:6px;background:var(--bg)}
+.sb-cnt .nm{width:auto;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--ink-2);margin-right:4px}
+.sb-cnt button{width:30px;height:30px}
+.sb-cnt input.n{width:44px;text-align:center;font:700 16px var(--font);border:0;background:transparent;padding:2px;-moz-appearance:textfield}
+.sb-cnt input.n::-webkit-inner-spin-button, .sb-cnt input.n::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.sb-cnts .link{padding:0 4px}
+
+/* Coachingpunkte */
+.sb-coach{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+@media (min-width:1500px){.sb-coach{grid-template-columns:1fr 1fr}}
+.sb-coach li{border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:grid;gap:6px}
+.sb-coach li.on{border-color:var(--acc);background:var(--acc-soft)}
+.sb-coach .chk{display:grid;grid-template-columns:18px minmax(0,1fr);gap:4px 10px;align-items:start;font-weight:500;cursor:pointer}
+.sb-coach .chk input{margin-top:2px}
+.sb-coach .chk b{font-weight:700}
+.sb-coach .chk .note{grid-column:2;font-size:13px;line-height:1.4}
+.sb-coach input[type=text]{font-size:14px;padding:7px 10px}
+.sb-coach li:has(input[disabled]){opacity:.6}
+
+/* Fuß */
+.sb-fuss{display:flex;gap:12px;align-items:center;flex-wrap:wrap;position:sticky;bottom:0;background:var(--page);padding:10px 0;z-index:2}
+.sb-fehlt{color:var(--acc-ink)}
+.sb-ok p{margin:0}
+.sb .need{outline:2px solid var(--acc);outline-offset:3px;border-radius:var(--r)}
+.head .ghost.bib-neu{margin:0 0 0 auto;align-self:center}

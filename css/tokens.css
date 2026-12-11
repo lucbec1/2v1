@@ -1,0 +1,68 @@
+/* Designsystem 2v1 Werkstatt – Tokens. Einzige Quelle für Farben, Radien, Schatten und Schrift.
+   Regeln (Anforderungen v2, Abschnitt 13): Design D (W43, 9.12.): Rosé als einziger Markenakzent, Phasen als zarte Kacheln, weiße Flächen auf warmem Grund,
+   keine grellen Farben, abgerundete Ecken, keine Mono-/Condensed-Schrift. */
+:root {
+  color-scheme: light;
+
+  /* Fläche und Schrift */
+  --page: #F5F2EC;      /* Seitenhintergrund (Design D) */
+  --bg: #FFFFFF;        /* Flächen, Karten */
+  --soft: #F3F0EA;      /* zarte Füllung in Flächen */
+  --pitch: #ECEFEA;     /* Spielfeld */
+  --line: #E3DED5;
+  --line-strong: #CFC9BE;
+  --ink: #1E1E1E;
+  --ink-2: #4F4A45;
+  --mid: #6B665E;
+
+  /* Akzent: Rosé aus Tracko+ (#D98FA8) */
+  --acc: #B8436E;
+  --acc-ink: #8A2F55;
+  --acc-soft: #F3E4EA;
+  --on-acc: #FFFFFF;
+
+  /* Zustände (gedämpft) */
+  --ok: #5E8C66;
+  --ok-soft: #E3EEE4;
+  --no: #B0675A;
+  --warn: #8A6A1E;
+
+  /* Zeichnung: OFF = Rosé, DEF = Schiefer, N = Salbei (Namen pink/white/amber bleiben im Datenschema) */
+  --off: #D98FA8;  --offl: #A6496F;
+  --def: #5F6B7A;  --defl: #4E5966;
+  --neu: #9DB5A0;  --neul: #5F7F66;
+
+  /* Form */
+  --r: 10px;
+  --r-lg: 12px;
+  --r-pill: 999px;
+  --sh: 0 1px 2px rgba(30, 30, 30, .05);
+  --font: Inter, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Phasen (Design D): zarte Kachel + dunkle Schrift */
+  --ph-wu: #FBEFD9; --ph-wu-ink: #7A4E00;
+  --ph-hf: #DDF0EE; --ph-hf-ink: #0E6664;
+  --ph-ht: #F9E1DC; --ph-ht-ink: #9A3522;
+  --ph-ab: #E7E7FA; --ph-ab-ink: #3E4299;
+
+  /* Zone-Füllung */
+  --zone: rgba(47, 42, 45, .07);
+
+  /* Aliase für den Formen-Reiter (früher doppelt in css/formen.css definiert) */
+  --surface: var(--soft);
+  --border: var(--line);
+  --border-strong: var(--line-strong);
+  --text: var(--ink);
+  --text-secondary: var(--ink-2);
+  --text-muted: var(--mid);
+  --accent: var(--acc);
+  --accent-ink: var(--acc-ink);
+  --on-accent: var(--on-acc);
+  --accent-positive: var(--ok);
+  --accent-danger: var(--no);
+  --accent-warn: var(--warn);
+  --dot-off: #DCD5D2;
+  --font-display: var(--font);
+  --font-body: var(--font);
+  --radius: 10px;
+}

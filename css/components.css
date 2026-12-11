@@ -1,0 +1,307 @@
+/* Designsystem 2v1 Werkstatt – gemeinsame Komponenten (nutzt nur Tokens aus css/tokens.css).
+   Chip, Karte und Button stehen weiter in index.html / formen.css und werden in Etappe 2 hierher gezogen,
+   sobald die Reiter neu gebaut werden. Hier liegt alles, was neu dazukommt. */
+/* Feldschema: 5 Spuren × 3 Drittel */
+.fs{ display: grid; gap: 8px; justify-items: start; }
+.fs-grid{ display: grid; grid-template-columns: 52px repeat(5, 44px); grid-auto-rows: 44px; gap: 4px; }
+.fs-h{ border: 1px solid var(--line); background: var(--bg); color: var(--mid); border-radius: 10px; font: 700 13px var(--font); cursor: pointer; padding: 0; }
+.fs-h.fs-r{ font-size: 11px; }
+.fs-h:hover{ border-color: var(--acc); color: var(--acc-ink); }
+.fs-h.on{ background: var(--acc-soft); border-color: var(--acc); color: var(--acc-ink); }
+.fs-c{ display: block; border: 1px dashed var(--line-strong); border-radius: 10px; background: var(--pitch); cursor: pointer; transition: background-color .15s, border-color .15s; }
+.fs-c:hover{ border-color: var(--acc); }
+.fs-c.on{ background: var(--acc); border: 1px solid var(--acc-ink); }
+.fs-h:focus-visible, .fs-c:focus-visible{ outline: 3px solid var(--acc); outline-offset: 2px; }
+/* Status-Icons der Form (Entwurf · erprobt · Nacharbeit) */
+.st{ display: inline-flex; align-items: center; gap: 6px; font: 600 13px var(--font); padding: 4px 10px; border-radius: var(--r-pill); background: var(--soft); color: var(--ink-2); }
+.st.erprobt{ background: var(--ok-soft); color: var(--ok); }
+.st.nacharbeit{ background: var(--acc-soft); color: var(--acc-ink); }
+/* Designsystem-Seite (nur lokal) */
+.ds{ max-width: 1100px; margin: 0 auto; padding: 24px 16px 64px; display: grid; gap: 28px; font-family: var(--font); color: var(--ink); }
+.ds h1{ font-size: 34px; margin: 0; }
+.ds h2{ font-size: 22px; margin: 0 0 10px; }
+.ds .sw{ display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; }
+.ds .sw div{ border-radius: var(--r); padding: 10px 12px; font-size: 13px; min-height: 64px; border: 1px solid var(--line); }
+/* ---------- Bauen ---------- */
+.bw{display:grid;gap:18px;max-width:1280px}
+.bw section{background:var(--bg);border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(14px,2vw,22px);display:grid;gap:14px}
+.bw .bw-sum{padding:10px 14px}
+.bw-sumrow{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.bw-sumtxt{flex:1;min-width:200px}
+.bw-th{width:76px;height:52px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.bw-need{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.bw-in .shot{position:relative;width:120px;height:80px;border-radius:12px;overflow:hidden;border:1.5px solid var(--line)}
+.bw-in .shot img{width:100%;height:100%;object-fit:cover;display:block}
+.bw-lesart h2{margin:0;font-size:22px}
+.bw-lgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+.bw-lesart select, .bw select{font:500 14px var(--font);border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);color:var(--ink);min-height:40px}
+.bw-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:16px}
+.bw-card{border:1.5px solid var(--line);border-radius:var(--r-lg);padding:14px;display:grid;gap:12px;align-content:start;background:var(--bg);transition:border-color .15s,box-shadow .15s}
+.bw-card.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.bw-card.saved{opacity:.75}
+.bw-ch{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.bw-card h3{margin:0;font-size:18px}
+.bw-draw{border-radius:var(--r);overflow:hidden;background:var(--pitch);display:grid;place-items:center}
+.bw-draw svg{display:block;width:100%;height:auto;max-height:440px}
+.bw-busy{min-height:260px;display:grid;place-items:center;text-align:center;gap:10px;color:var(--mid);font-weight:600}
+.bw-coach{margin:0;padding-left:18px;font-size:14px;display:grid;gap:4px}
+.bw-coach b{color:var(--acc-ink)}
+.bw-more summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--ink-2)}
+.md h4{margin:10px 0 4px;font-size:14px;color:var(--acc-ink)}
+.md p{margin:4px 0}
+.md ul{margin:2px 0 6px;padding-left:18px}
+.md li{margin:2px 0}
+.bw-sel{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.chk{display:inline-flex;gap:8px;align-items:center;font-weight:600;cursor:pointer}
+.chk input{width:18px;height:18px;accent-color:var(--acc-ink)}
+/* ---------- Bibliothek ---------- */
+.bib{display:grid;gap:16px;max-width:1320px}
+.bib-filter{display:grid;gap:8px}
+.bib-row{display:grid;grid-template-columns:84px minmax(0,1fr);gap:10px;align-items:center}
+.bib-rl{font-size:13px;font-weight:700;color:var(--mid)}
+.bib-f{display:inline-flex;gap:7px;align-items:center}
+.bib-f b{font-size:11px;font-weight:600;color:var(--mid);font-variant-numeric:tabular-nums}
+.bib-f.zero{opacity:.45}
+.bib-f.on b{color:var(--acc-ink)}
+.bib-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px}
+.bib-card{border:1.5px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--bg);padding:0;text-align:left;cursor:pointer;display:grid;transition:border-color .15s,box-shadow .15s,transform .15s}
+.bib-card:hover{border-color:var(--acc);box-shadow:var(--sh);transform:translateY(-1px)}
+.bib-card:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.bib-pic{background:var(--pitch);aspect-ratio:5/4;display:grid;place-items:center;overflow:hidden}
+.bib-pic svg, .bib-pic .bib-img{width:100%;height:100%;object-fit:contain;display:block}
+.bib-cw{position:relative;display:grid}
+.bib-stern{position:absolute;top:8px;right:8px;z-index:2;width:34px;height:34px;border:0;border-radius:999px;background:color-mix(in srgb,var(--bg) 88%,transparent);box-shadow:var(--sh);cursor:pointer;display:grid;place-items:center;padding:0}
+.bib-stern:hover{background:var(--soft)}
+.bib-stern:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+.bib-tz{display:flex;align-items:center;gap:8px;padding-right:40px}
+.bib-tz .bib-title{flex:1;min-width:0}
+.bib-stern-d{position:static;box-shadow:none;background:none;flex:none}
+.bib-ct{padding:10px 12px 12px;display:grid;gap:8px}
+.bib-ct b{font:700 15px/1.25 var(--font)}
+.bib-ic{display:flex;align-items:center;gap:8px;color:var(--ink-2)}
+.bib-ic .tag{font-size:11.5px;padding:2px 8px}
+.bib-st{margin-left:auto;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--soft);color:var(--mid)}
+.bib-st.erprobt{background:var(--ok-soft);color:var(--ok)}
+.bib-st.nacharbeit{background:var(--acc-soft);color:var(--acc-ink)}
+.bib-reihe{border:1.5px solid var(--acc-soft);background:color-mix(in srgb,var(--acc-soft) 35%,var(--bg));border-radius:var(--r-lg);padding:12px;display:grid;gap:10px}
+.bib-rh{display:flex;gap:8px;align-items:center;font-weight:700;color:var(--acc-ink)}
+.bib-rh small{color:var(--mid);font-weight:500}
+.bib-dlg{border:0;border-radius:var(--r-lg);padding:0;width:min(1180px,96vw);max-height:94vh;background:var(--bg);color:var(--ink);box-shadow:var(--sh)}
+.bib-dlg::backdrop{background:rgba(47,42,45,.45)}
+.bib-d{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;padding:22px;position:relative}
+@media(max-width:900px){.bib-d{grid-template-columns:minmax(0,1fr)}}
+.bib-dl, .bib-dr{display:grid;gap:14px;align-content:start}
+.bib-x{position:absolute;top:10px;right:10px;z-index:3}
+.bib-title{font:800 22px var(--font);border-radius:12px}
+.bib-adv summary{cursor:pointer;font-weight:700}
+.bib-d textarea{font:14px/1.5 var(--font)}
+.bib-d .board .dg-view, .bib-d .board svg{width:100%;height:auto;max-height:70vh;display:block}
+.bib-noimg{min-height:240px}
+/* ---------- Einheiten ---------- */
+.uthumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:4px}
+.uth2{background:var(--pitch);border-radius:10px;aspect-ratio:5/4;overflow:hidden;display:grid;place-items:center}
+.uth2 svg{width:100%;height:100%;object-fit:contain;display:block}
+.ubi{display:inline-grid;place-items:center;color:var(--acc-ink)}
+.uth svg{width:100%;height:100%;object-fit:contain}
+/* ---------- Wissen ---------- */
+.wz{display:grid;gap:22px;max-width:1280px}
+.wz-q{margin-left:auto}
+.wz-nav{position:sticky;top:64px;z-index:3;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);padding:6px 0}
+.wz-sec{display:grid;gap:10px;scroll-margin-top:120px}
+.wz-sec h2{margin:0;font-size:clamp(22px,2.6vw,28px)}
+.wz-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.wz-card{display:grid;gap:8px;align-content:start}
+.wz-card h3{margin:0;font-size:17px}
+.wz-card h3 small{color:var(--mid);font-weight:500;font-size:13px}
+.wz-card p{margin:0}
+.wz-list{margin:0;padding-left:18px;display:grid;gap:6px;font-size:14px}
+.wz-list b{color:var(--acc-ink)}
+.wz-list small{color:var(--mid)}
+.wz-link{color:var(--acc-ink);font-weight:600;font-size:13px;text-decoration:none;justify-self:start}
+.wz-link:hover{text-decoration:underline;text-underline-offset:3px}
+.wz-dl{margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:8px}
+.wz-dl div{background:var(--soft);border-radius:var(--r);padding:10px 12px}
+.wz-dl dt{font-weight:700}
+.wz-dl dd{margin:2px 0 0;color:var(--ink-2);font-size:14px}
+.bw-card:hover{border-color:var(--acc)}
+
+/* ---------- Rückblick ---------- */
+.rb-row{display:grid;grid-template-columns:72px minmax(0,1fr) auto auto minmax(0,1.2fr);gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.rb-row .uth{width:72px;height:58px}
+.vbtn{width:40px;height:36px;border-radius:var(--r-pill);border:1.5px solid var(--line);background:var(--bg);cursor:pointer;display:grid;place-items:center;color:var(--ink-2);transition:background-color .15s,border-color .15s,color .15s}
+.vbtn:hover{border-color:var(--acc);color:var(--acc-ink)}
+.vbtn.on{background:var(--ok);border-color:var(--ok);color:var(--on-acc)}.vbtn.on.down{background:var(--no);border-color:var(--no)}
+.ud i.rb-offen{background:var(--acc);color:var(--on-acc)}
+@media(max-width:900px){.rb-row{grid-template-columns:72px minmax(0,1fr) auto auto}.rb-row input{grid-column:1/-1}}
+
+/* ---------- Etappe 7: Icons statt Text ---------- */
+.need{outline:2px solid var(--acc);outline-offset:3px;border-radius:var(--r)}
+.chip.pk-chip{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:42px;padding:6px 10px}
+.pk{display:block;flex:none}
+.pk-sit{border-radius:6px}
+.bw-treppe{display:inline-flex;padding:4px 6px;border-radius:var(--r);cursor:help}
+.bw-treppe:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.bw-edit>summary{list-style:none;cursor:pointer;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:var(--r-pill);border:1px solid var(--line);color:var(--ink-2);transition:border-color .15s,color .15s,background-color .15s}
+.bw-edit>summary::-webkit-details-marker{display:none}
+.bw-edit>summary:hover{border-color:var(--acc);color:var(--acc-ink)}
+.bw-edit[open]>summary{background:var(--acc-soft);border-color:var(--acc);color:var(--acc-ink)}
+.bw-edit[open]{display:grid;gap:10px}
+.bib-row{grid-template-columns:32px minmax(0,1fr)}
+.bib-rl{display:grid;place-items:center;color:var(--mid);cursor:help;border-radius:var(--r)}
+.bib-rl:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.mi-ic{display:inline-grid;place-items:center;color:var(--ink-2)}
+.bib-f .pk{margin-right:0}
+.ibtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;padding:8px 12px}
+.ibtn.armed{border-color:var(--no);color:var(--no)}
+
+.wz-skizze{border-radius:var(--r);overflow:hidden;background:var(--pitch)}
+.wz-skizze svg{display:block;width:100%;height:auto;max-height:230px}
+.wz-chips .chip{font-size:13px;padding:6px 11px;min-height:36px}
+.wz-loes{margin:2px 0 0;font-size:14px}.wz-loes b{color:var(--acc-ink)}
+.wz-treppen{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:22px}
+.wz-treppe{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;align-items:end;height:190px}
+.wz-st{display:grid;grid-template-rows:1fr auto auto;justify-items:center;gap:2px;height:100%;cursor:help;border-radius:var(--r)}
+.wz-st .wz-bar{align-self:end;width:100%;height:var(--h);background:var(--acc);border-radius:10px 10px 4px 4px;opacity:.55;transition:opacity .15s}
+.wz-st:hover .wz-bar,.wz-st:focus-visible .wz-bar{opacity:1}
+.wz-st:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wz-st b{font-size:18px}.wz-st small{color:var(--mid);font-size:12.5px;text-align:center}
+
+/* Quick Fixes 8.12.2026: Bauen-Eingabe (Q3–Q5), Regelbaukasten mit Stern (Q2) */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.bw-kopf{justify-content:flex-end}
+.bw-in .bw-cnts{gap:12px;align-items:center;width:fit-content}
+.bw-in .bw-cnt{border:1px solid var(--line);border-radius:var(--r-pill);padding:4px 5px 4px 12px;gap:6px;background:var(--bg)}
+.bw-in .bw-cnt .nm{width:auto;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--ink-2);margin-right:4px}
+.bw-in .bw-cnt button{width:30px;height:30px}
+.go.wartet{background:#D9D4CB;color:#5B5750}
+.bw-in .bw-fehlt{margin:0;color:var(--acc-ink)}
+.rg-grid{align-items:start}
+.rg-liste{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.rg-z{display:grid;grid-template-columns:32px 1fr;gap:6px;align-items:start;padding:6px 4px;border-radius:var(--r)}
+.rg-z b{display:block;font-size:14px;font-weight:600}
+.rg-z small{display:block;color:var(--ink-2);font-size:12.5px;line-height:1.35;margin-top:2px}
+.rg-z.fav{background:var(--acc-soft)}
+.rg-stern{width:32px;height:32px;border:0;background:none;border-radius:999px;cursor:pointer;display:grid;place-items:center;padding:0}
+.rg-stern:hover{background:var(--soft)}
+.rg-stern:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+.chip svg{vertical-align:-4px}
+/* Sprint 2 (W29): gewählte Coachingpunkte mit Begründung */
+.bw-wahl{list-style:none;padding-left:0;gap:8px}
+.bw-wahl li{padding:8px 10px;border-radius:10px;background:var(--soft, #F3ECEA)}
+.bw-coach .warum{display:block;font-size:13.5px;line-height:1.4;color:var(--ink, #2F2A2D);margin-top:2px}
+.bw-rest{opacity:.85}
+/* Sprint 3 (W32/W33): Mein Stil im Wissen, Vorbilder in Bauen */
+.wz-stil-kern{font:600 15px/1.5 var(--font);margin:0 0 12px;max-width:70ch}
+.wz-stil h3{display:flex;gap:10px;align-items:flex-start}
+.wz-nr{flex:none;width:24px;height:24px;border-radius:999px;background:var(--acc);color:var(--on-acc);display:grid;place-items:center;font:800 13px var(--font)}
+.bw-vorbild{margin:0 0 10px}
+#wz-stil h2{display:flex;align-items:center;gap:10px}
+
+/* Sprint 4 (W35): Grundidee der Reihe über den Karten, „was ändert sich“ je Karte */
+.bw-idee{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 14px;margin:0 0 12px;border-radius:var(--r);background:var(--soft);}
+.bw-idee.busy{color:var(--ink-2)}
+.bw-idee-lbl{font-size:.78rem;font-weight:600;letter-spacing:.02em;text-transform:uppercase;color:var(--acc-ink)}
+.bw-idee-satz{flex:1 1 320px;font-weight:600}
+.bw-aend{display:flex;align-items:flex-start;gap:6px;margin:-2px 0 8px;font-size:.88rem;color:var(--ink-2)}
+.bw-aend svg{flex:none;margin-top:3px}
+
+/* Sprint 4 (W36/W34): Prüfzeile je Karte */
+.bw-pruef{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;font-size:.8rem}
+.bw-pruef.busy{color:var(--ink-2)}
+.bw-pruef .pz{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:var(--r-pill);background:var(--soft);color:var(--ink-2);cursor:help}
+.bw-pruef .pz.ok{background:var(--ok-soft);color:var(--ok)}
+.bw-pruef .pz.no{background:var(--acc-soft);color:var(--no)}
+.bw-pruef .pz.hint{background:var(--soft);color:var(--warn)}
+.bw-pruef .pz.nb{box-shadow:inset 0 0 0 1px var(--ok)}
+.bw-pruef .pz.nbx{background:var(--soft);color:var(--ink)}
+.bw-go-row{align-items:center;gap:10px}
+
+/* Sprint 4 (W42): Grund beim Verwerfen */
+.bw-verw{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px;padding:8px 10px;border-radius:var(--r);background:var(--soft);flex-basis:100%}
+/* ---------- Design D (W43): Bibliothek als Liste + Detail (ab 1100px) ---------- */
+.bib-md{display:grid;grid-template-columns:minmax(340px,400px) minmax(0,1fr);gap:24px;align-items:start}
+.bib-side{display:grid;gap:12px;align-content:start}
+.bib-side .head h1{font-size:24px}
+.bib-fd{border:1px solid var(--line);border-radius:var(--r);background:var(--bg)}
+.bib-fd>summary{cursor:pointer;padding:9px 12px;font:600 14px var(--font);list-style:none;display:flex;gap:8px;align-items:center}
+.bib-fd>summary::-webkit-details-marker{display:none}
+.bib-fd>summary::after{content:'▾';margin-left:auto;color:var(--mid)}
+.bib-fd>summary b{font-weight:600;color:var(--acc-ink)}
+.bib-fd[open]{padding-bottom:10px}.bib-fd .bib-filter, .bib-fd>.row{padding:0 10px}
+.bib-list{display:grid;gap:4px}
+.bib-li{display:flex;align-items:center;gap:4px;border:1px solid transparent;border-radius:var(--r);padding-right:4px}
+.bib-li:hover{background:var(--bg)}
+.bib-li.on{background:var(--bg);border-color:var(--line-strong)}
+.bib-lb{flex:1;display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;align-items:center;text-align:left;padding:5px 6px;border:0;background:transparent;cursor:pointer;color:var(--ink)}
+.bib-lb:focus-visible{outline:3px solid var(--acc);outline-offset:-3px;border-radius:var(--r)}
+.bib-lt{display:grid;gap:2px}
+.bib-lt b{font:600 14px/1.3 var(--font)}
+.bib-lt small{font:400 12px/1.3 var(--font);color:var(--mid)}
+.bib-ph{width:40px;height:40px;border-radius:8px;display:grid;place-items:center;font:700 13px var(--font);background:var(--soft);color:var(--ink-2)}
+.bib-ph.ph-warmup{background:var(--ph-wu);color:var(--ph-wu-ink)}
+.bib-ph.ph-hinfuehrung{background:var(--ph-hf);color:var(--ph-hf-ink)}
+.bib-ph.ph-main{background:var(--ph-ht);color:var(--ph-ht-ink)}
+.bib-ph.ph-cooldown{background:var(--ph-ab);color:var(--ph-ab-ink)}
+.bib-stern-l{position:static!important;flex:none;box-shadow:none!important;background:none!important}
+.bib-pane{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:var(--r-lg)}
+.bib-pane .bib-d{grid-template-columns:minmax(0,1fr)}
+.bib-pane .bib-x{display:none}
+.bib-pane>.empty{padding:40px 22px}
+
+/* W45/W46 (Sprint 6): Filterzeilen mit Text, Filter zugeklappt, Status nur wenn er etwas sagt */
+.bib-row{grid-template-columns:118px minmax(0,1fr)}
+.bib-rl{display:block;cursor:default;font-size:12.5px;font-weight:600;color:var(--mid);place-items:initial}
+.bib-f .pk + span{margin-left:2px}
+.mi-t{display:inline-flex;align-items:center;gap:3px;font-size:11.5px;color:var(--ink-2)}
+.bib-stt{margin-left:auto;display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px}
+.bib-stt.erprobt{background:var(--ok-soft);color:var(--ok)}
+.bib-stt.nacharbeit{background:var(--acc-soft);color:var(--acc-ink)}
+.bib-fd-s{margin:4px 0 14px}
+.bib-fd-s>summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--ink-2);padding:6px 0}
+.bib-fd-s>summary b{color:var(--acc-ink);font-weight:600;margin-left:4px}
+@media(max-width:720px){.bib-row{grid-template-columns:1fr}}
+.bib-pane .chip svg, .bib-dlg .chip svg{vertical-align:-3px;margin-right:3px}
+.bib-pane .chip, .bib-dlg .chip{display:inline-flex;align-items:center;gap:4px}
+
+/* Usability-Review (10.12.): Formdetail liest sich zuerst (Beschreibung, Coaching), Einordnung zugeklappt */
+.bib-einord{border-top:1px solid var(--line);padding-top:12px}
+.bib-einord>summary{cursor:pointer;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;list-style-position:inside}
+.bib-einord>summary::-webkit-details-marker{display:none}
+.bib-einord>summary::before{content:'▸';color:var(--mid);font-size:13px;transition:transform .15s}
+.bib-einord[open]>summary::before{transform:rotate(90deg)}
+.bib-eo-t{font-weight:700}
+.bib-einord>summary .opt, .bib-adv>summary .opt{display:inline;border:0;padding:0;min-height:0;background:none;cursor:inherit;font-weight:500;color:var(--mid);font-size:12.5px;margin-left:6px}
+.bib-einord[open]{display:grid;gap:14px}
+/* Handy: zwei Formen nebeneinander statt einer Zeichnung pro Bildschirm */
+@media(max-width:600px){
+.bib-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.bib-ct{padding:8px 9px 10px;gap:6px}
+.bib-ct b{font-size:13.5px}
+.bib-ic{flex-wrap:wrap;gap:6px}
+}
+/* Review-Schleife 2: Filter in der schmalen Listenspalte – Beschriftung über den Chips statt daneben, kompaktere Chips */
+.bib-side .bib-row{grid-template-columns:1fr;gap:5px;align-items:start}
+.bib-side .bib-rl{font-size:11.5px;letter-spacing:.02em}
+.bib-side .bib-f{min-height:34px;padding:5px 11px;font-size:13.5px}
+/* Review-Schleife 4 (PC): Zeichnung im Detailbereich höchstens gut halbe Bildschirmhöhe, damit Titel und Ablauf ohne Scrollen sichtbar sind; ganze Breite (alle Spuren) bleibt, nur kleiner */
+.bib-pane .bib-d .board .dg-view, .bib-pane .bib-d .board svg{max-height:52vh;margin:0 auto}
+
+/* Schnellsuche (10.12.2026): aktive Kriterien als entfernbare Chips, Vorschau im Suchfeld */
+.bib-krit{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chip.bib-kc{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:4px 10px 4px 12px;font-size:13px}
+.chip.bib-kc svg{opacity:.7}
+.chip.bib-kc:hover svg{opacity:1}
+.ghost.bib-kc-alle{min-height:32px}
+.bib>.bib-krit{margin:0 0 14px}
+.sp-krit{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 10px 10px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.sp-kl{font:700 12px var(--font);color:var(--mid);margin-right:2px}
+.sp-kc{font:600 12px var(--font);color:var(--acc-ink);background:var(--acc-soft);border-radius:999px;padding:3px 9px}
+.sp-kn{margin-left:auto;font:600 12px var(--font);color:var(--ink-2)}
+
+/* Vorschaubild in der Bibliotheksliste (PC): ganze Breite (alle 5 Spuren), Teil der Einheit als Ecke */
+.bib-th{position:relative;width:112px;height:84px;border-radius:8px;overflow:hidden;background:var(--pitch);display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--line)}
+.bib-th svg, .bib-th .bib-img{width:100%;height:100%;object-fit:contain;display:block}
+.bib-th .dg-mini{display:none}
+.bib-th .bib-noimg{width:100%;height:100%}
+.bib-th .bib-ph{position:absolute;left:3px;bottom:3px;width:auto;height:auto;padding:1px 5px;border-radius:5px;font:700 10.5px/1.3 var(--font);box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+
