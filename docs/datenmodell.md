@@ -20,6 +20,7 @@ Struktur der Form: `js/schema.js` (Schema 2, `validateForm`). Hier nur die Über
 - `raum {bezug, drittel, spuren}`, `grundsituationen [{sit, ebenen}]`
 - `coaching [{id, gewaehlt, warum}]` – 2–3 gewählte Lösungen aus `data/loesungen.js`
 - `diagram` – Zeichnung (Items in Metern; Feld-Modell mit `zone.art` feld|vzone|anspiel|tabu, `line.art` vlinie|dlinie, Linien mit `fuer`, Spieler mit `lab`, Item `{t:'ball'}`, Ablaufnummer `k`)
+- `abnahme {stand, durch, zeichnung, at, freigegebenAm}` – Abnahme durch Luca (11.12., `js/abnahme.js`): `stand` `offen`|`ok`; `durch` `ki-bauen`|`ki-szene`|`ki-variieren`|`tag`|`alt`; `zeichnung` `ki` (ungeprüft) | `offen` (nicht sicher ableitbar/falsch → Luca zeichnet) | `luca` | null. Alles, was nicht `herkunft:'selbst'` ist, wird mit `stand:'offen'` angelegt; ohne Feld gilt: selbst = ok, sonst offen (Altbestand). Die Bibliothek filtert danach (Abnahme: zu prüfen / Zeichnung offen / abgenommen).
 - `fav`, `herkunft:'selbst'`, `vorlage {id,title}`, `ausgangsform {id,title,art,vorher,nachher}` (Variieren)
 - `grundidee {satz, aenderung}`, `pruefung {punkte, nachgebessert}`, `stilCheck`
 - `szene {bild, text, lesart}` / `szene.shots`

@@ -371,8 +371,8 @@ async function speichern() {
   const v = V; if (!v || !v.doc || v.savedId) return;
   const b = dlg.querySelector('[data-v="speichern"]'); if (b) { b.disabled = true; b.textContent = 'Speichere …'; }
   try {
-    const [id] = await saveForms([v.doc], { shots: v.lage.shots });
-    v.savedId = id; toast('Variante als Entwurf in der Bibliothek');
+    const [id] = await saveForms([v.doc], { shots: v.lage.shots, durch: 'ki-variieren' });
+    v.savedId = id; toast('Variante zur Abnahme in der Bibliothek');
     dlg.close();
     if (v.opts.onSaved) v.opts.onSaved(id);
   } catch (e) { toast('Speichern hat nicht geklappt'); paint(); }

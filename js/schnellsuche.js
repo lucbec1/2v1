@@ -93,6 +93,7 @@ export function kritLabel(key, v, F = {}) {
   switch (key) {
     case 'q': return `„${v}“`;
     case 'fav': return 'Favoriten';
+    case 'abn': return ({ offen: 'Abnahme offen', zeichnung: 'Zeichnung offen', ok: 'abgenommen' })[v] || v;
     case 'teil': return TEIL_N[v] || v;
     case 'load': return `Belastung ${v}`;
     case 'meth': return METH_N[v] || v;

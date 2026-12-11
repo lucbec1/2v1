@@ -1,0 +1,16 @@
+/* Abnahme (11.12.): KI-Formen erst nach Lucas Freigabe fertig. Liegt am Ende von body (nach app.css). */
+.bib-stt.abn{background:#FBEFD9;color:#7A4E00}
+.bib-stt.abn + .bib-stt{margin-left:0}
+.abn-pic{position:relative;width:100%;height:100%}
+.abn-pic > svg,.abn-pic > img,.abn-pic > .bib-noimg{opacity:.35;filter:grayscale(1)}
+.abn-zl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#FBEFD9;color:#7A4E00;border:1px solid #E7C98A;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap;pointer-events:none}
+.bib-th .abn-zl{font-size:0;padding:4px;border-radius:50%}
+.abn-box{border:1px solid #E7C98A;background:#FFF8EA;border-radius:var(--r-lg);padding:10px 12px;margin:6px 0 12px}
+.abn-box.zo{border-color:var(--no)}
+.abn-t{display:flex;align-items:center;gap:6px;color:#7A4E00}
+.abn-t small{color:var(--mid);font-weight:500}
+.abn-box .note{margin:6px 0 8px}
+.abn-box .row{align-items:center;gap:8px;flex-wrap:wrap}
+.abn-rest{margin-left:auto;color:var(--mid);font-size:12.5px}
+.abn-ok{display:flex;align-items:center;gap:6px;color:var(--ok);margin:2px 0 10px}
+.abn-ok .link{padding:0;color:var(--mid)}
