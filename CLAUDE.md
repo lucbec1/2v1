@@ -46,3 +46,8 @@ Sprache: Deutsch. Nutzer: Luca (Trainer). App = Claude-Artefakt `0a3e850e-a696-4
 
 - Konzept, Backlog, Entscheidungen, Sprint-Log liegen in Lucas Ordner `Trainingsapp` (Mac). Backlog-Anpassungen ohne Rückfrage.
 - Der Account-Skill „tag“ legt Formen an und muss Datenmodell-Änderungen kennen (offen: Feld-Modell, Benchmark/Variationen). Änderungen nur per Skill-Vorschlag.
+
+## Abnahme (Luca, 11.12.)
+
+- **Nichts von der KI gilt als fertig, bevor Luca es abgenommen hat.** Jede automatisch erzeugte Form (Bauen, Szene, Variieren, Tag-Skill) wird mit `abnahme.stand: 'offen'` gespeichert (`saveForms` setzt das, `js/abnahme.js`). Freigabe nur durch Luca in der Bibliothek.
+- Zeichnung nicht sicher aus der Quelle ableitbar oder Prüfung „Zeichnung passt“ nicht bestanden → `abnahme.zeichnung: 'offen'`, nichts erfinden. Im Zweifel keine Form anlegen, sondern Luca fragen.

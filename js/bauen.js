@@ -175,9 +175,9 @@ async function uebernehmen() {
   if (!sel.length || S.busy) return;
   S.busy = true; render();
   try {
-    const ids = await saveForms(sel.map((c) => c.doc), { shots: S.shots.length ? S.shots : (S.szene && S.szene.shots) || [], reiheId: sel.length === 3 && (S.cards || []).length === 3 ? S.reiheId : null, idee: S.idee });
+    const ids = await saveForms(sel.map((c) => c.doc), { shots: S.shots.length ? S.shots : (S.szene && S.szene.shots) || [], reiheId: sel.length === 3 && (S.cards || []).length === 3 ? S.reiheId : null, idee: S.idee, durch: S.szene ? 'ki-szene' : 'ki-bauen' });
     sel.forEach((c, i) => { c.saved = ids[i]; });
-    toast(sel.length === 3 ? 'Reihe in der Bibliothek' : 'In der Bibliothek');
+    toast(sel.length === 3 ? 'Reihe zur Abnahme in der Bibliothek' : 'Zur Abnahme in der Bibliothek');
     if (S.onSaved) S.onSaved(ids);
   } catch (e) { toast('Speichern hat nicht geklappt'); }
   S.busy = false; render();

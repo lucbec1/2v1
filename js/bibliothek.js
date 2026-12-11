@@ -16,6 +16,7 @@ import { TEILE, LOADS, METH, TF_PARTS, TF_PLAYERS, SIT_NAMEN, STAGES, DEF } from
 import { loadOf, triedOf } from './formdaten.js';
 import { oeffneVariieren, initVariieren } from './variieren.js';
 import { parseSuche, passtSpieler, kritLabel } from './schnellsuche.js';
+import { abnahmeOf, durchOf, zeichnungOffen, freigabePatch, zuruecknehmenPatch, zeichnungPatch, DURCH } from './abnahme.js';
 
 let warteAuf = null; // W38: nach dem Speichern einer Variante öffnen, sobald sie in der Liste ist
 let root = null, DR = [], dlg = null, cur = null, ED = null, editDesc = false, drawMode = false, einordOffen = false;
@@ -24,10 +25,10 @@ let pane = null;
 const breit = () => typeof matchMedia === 'function' && matchMedia('(min-width: 1100px)').matches;
 const box = () => (breit() ? paneEl() : dlgEl());
 const PH_K = { warmup: 'WU', hinfuehrung: 'HF', main: 'HT', cooldown: 'AB' };
-const ZEILEN = { fav: 'Favoriten', teil: 'Teil der Einheit', load: 'Belastung', meth: 'Methodik', players: 'Spielerzahl', status: 'Status' };
-const LEER = { q: '', fav: null, teil: null, load: null, meth: null, players: null, status: null, sit: null, stufe: null, min: null, max: null };
+const ZEILEN = { abn: 'Abnahme', fav: 'Favoriten', teil: 'Teil der Einheit', load: 'Belastung', meth: 'Methodik', players: 'Spielerzahl', status: 'Status' };
+const LEER = { q: '', abn: null, fav: null, teil: null, load: null, meth: null, players: null, status: null, sit: null, stufe: null, min: null, max: null };
 const F = { ...LEER };
-const KRIT = ['fav', 'teil', 'load', 'meth', 'players', 'status', 'sit', 'stufe', 'min', 'max'];
+const KRIT = ['abn', 'fav', 'teil', 'load', 'meth', 'players', 'status', 'sit', 'stufe', 'min', 'max'];
 const nAktivF = () => KRIT.filter((k) => F[k] != null && !(k === 'max' && F.min != null)).length;
 /* Favoriten-Stern an Formen (W31), gleiche Form wie der Stern an Regeln (W30). Feld fav: true an der Form. */
 const stern = (an, gr = 20) => `<svg width="${gr}" height="${gr}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z" fill="${an ? 'var(--acc)' : 'none'}" stroke="${an ? 'var(--acc-ink)' : 'var(--mid)'}" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
@@ -38,6 +39,9 @@ const IC = {
   entwurf: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',
   erprobt: '<path d="M7 11v9H4v-9zM7 11l4-7c1.5 0 2.5 1 2.2 2.6L12.6 10H19a2 2 0 0 1 2 2.3l-1.2 6A2 2 0 0 1 17.8 20H7"/>',
   nacharbeit: '<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17.2v.1"/>',
+  pruefen: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+  ok: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  zeichnung: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M3 3l18 18"/>',
   people: '<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.2c2.8.3 5 2.6 5 5.8"/>',
 };
 const STATUS = [
@@ -46,6 +50,13 @@ const STATUS = [
   { id: 'nacharbeit', name: 'Nacharbeit' },
 ];
 export const statusOf = (d) => (STATUS.some((s) => s.id === d.status) ? d.status : triedOf(d) ? 'erprobt' : 'entwurf');
+/* Abnahme (11.12.): offen = von der KI erstellt, noch nicht von Luca freigegeben; zeichnung = Zeichnung offen */
+const ABN = [
+  { id: 'offen', name: 'zu prüfen', test: (d) => abnahmeOf(d) === 'offen' },
+  { id: 'zeichnung', name: 'Zeichnung offen', test: (d) => zeichnungOffen(d) },
+  { id: 'ok', name: 'abgenommen', test: (d) => abnahmeOf(d) === 'ok' },
+];
+const abnTest = (id) => (ABN.find((a) => a.id === id) || { test: () => true }).test;
 const loadId = (d) => (loadOf(d) || {}).id || null;
 const bars = (id) => `<span class="load">${[1, 2, 3].map((k) => `<i class="${k <= ({ gering: 1, mittel: 2, hoch: 3 }[id] || 0) ? 'on' : ''}"></i>`).join('')}</span>`;
 const partPath = (id) => (TF_PARTS.find((p) => p.id === id) || {}).path || '';
@@ -53,16 +64,21 @@ const partLabel = (id) => (TEILE.find((t) => t.id === id) || {}).name || '';
 const methName = (id) => (METH.find((m) => m.id === id) || {}).name || id;
 const bandLabel = (b) => (TF_PLAYERS.find((p) => p.id === b) || {}).label || '';
 
-function picture(d, cls = 'dg-view') {
+function bild(d, cls) {
   if (hasDiagram(d)) return diagramSVG(d.diagram, cls);
   const src = d.imageId ? assetUrl(d.imageId) : d.imageUrl || '';
   return src ? `<img class="bib-img" src="${esc(src)}" alt="">` : '<div class="bib-noimg"></div>';
+}
+function picture(d, cls = 'dg-view') {
+  // Zeichnung offen: nicht als gültige Zeichnung zeigen, sondern blass mit Hinweis
+  return zeichnungOffen(d) ? `<div class="abn-pic">${bild(d, cls)}<span class="abn-zl">Zeichnung offen</span></div>` : bild(d, cls);
 }
 
 /* ---------- Filtern ---------- */
 function haystack(d) { return [d.title, d.author, d.description, d.source, ...(d.methods || []).map(methName)].join(' ').toLowerCase(); }
 function matches(d, skip, f = F) {
   if (f.q) { const h = haystack(d); if (!f.q.toLowerCase().split(/\s+/).filter(Boolean).every((t) => h.includes(t))) return false; }
+  if (skip !== 'abn' && f.abn && !abnTest(f.abn)(d)) return false;
   if (skip !== 'fav' && f.fav && !d.fav) return false;
   if (skip !== 'teil' && f.teil && d.part !== f.teil) return false;
   if (skip !== 'load' && f.load && loadId(d) !== f.load) return false;
@@ -92,6 +108,7 @@ function filterHtml() {
   // W46: jede Zeile mit kurzer Beschriftung statt Nur-Icon
   const row = (key, ico, html) => `<div class="bib-row"><span class="bib-rl" data-tipkey="zeile:${key}">${esc(ZEILEN[key])}</span><div class="row">${html}</div></div>`;
   return `<div class="bib-filter">
+    ${row('abn', icon(IC.pruefen, 20), ABN.map((a) => fx('abn', a.id, a.name, count('abn', a.test), F.abn === a.id, icon(IC[a.id === 'offen' ? 'pruefen' : a.id], 16), '')).join(''))}
     ${row('fav', stern(true), fx('fav', 'ja', 'Favoriten', count('fav', (d) => !!d.fav), !!F.fav, '', '', ''))}
     ${row('teil', icon(partPath('main'), 20), TEILE.map((t) => fx('teil', t.id, t.name, count('teil', (d) => d.part === t.id), F.teil === t.id, teilKachel(t.id), 'teil:' + t.id)).join(''))}
     ${row('load', bars('hoch'), LOADS.map((l) => fx('load', l.id, l.name, count('load', (d) => loadId(d) === l.id), F.load === l.id, bars(l.id), 'load:' + l.id)).join(''))}
@@ -107,25 +124,26 @@ function cardHtml(d) {
     <div class="bib-ct"><b>${esc(d.title)}</b>
       <div class="bib-ic">${teilKachel(d.part)}${l ? `<span ${d.loadAbgeleitet ? `title="Belastung ${l}, aus Teil und Ziel abgeleitet"` : `data-tipkey="load:${l}"`}>${bars(l)}</span>` : ''}
         ${(d.methods || []).slice(0, 2).map((m) => `<span class="mi-t" data-tipkey="meth:${esc(m)}">${methIcon(m, 15)}${esc(methName(m))}</span>`).join('')}
+        ${abnahmeOf(d) === 'offen' ? `<span class="bib-stt abn" title="Von der KI erstellt, noch nicht abgenommen">${icon(IC.pruefen, 13)} prüfen</span>` : ''}
         ${st === 'entwurf' ? '' : `<span class="bib-stt ${st}" data-tipkey="status:${st}">${icon(IC[st], 13)} ${esc((STATUS.find((x) => x.id === st) || {}).name)}</span>`}</div></div></button></div>`;
 }
 function rowHtml(d) {
   const st = statusOf(d), l = loadId(d), k = PH_K[d.part] || '–';
-  const meta = [partLabel(d.part), l ? 'Belastung ' + l : '', (STATUS.find((x) => x.id === st) || {}).name].filter(Boolean).join(' · ');
+  const meta = [abnahmeOf(d) === 'offen' ? (zeichnungOffen(d) ? 'Zeichnung offen' : 'zu prüfen') : '', partLabel(d.part), l ? 'Belastung ' + l : '', (STATUS.find((x) => x.id === st) || {}).name].filter(Boolean).join(' · ');
   return `<div class="bib-li${cur && cur.id === d.id ? ' on' : ''}"><button type="button" class="bib-lb" data-open="${esc(d.id)}"><span class="bib-th" data-th="${esc(d.id)}" aria-hidden="true">${thumbFertig(d)}<span class="bib-ph ph-${esc(d.part || 'x')}">${k}</span></span><span class="bib-lt"><b>${esc(d.title)}</b><small>${esc(meta)}</small></span></button>${sternBtn(d, 'bib-stern bib-stern-l')}</div>`;
 }
 /* Vorschaubild je Listenzeile: Zeichnung erst rendern, wenn die Zeile in Sicht kommt; fertige Bilder zwischenspeichern */
 const TH = new Map(); let thObs = null;
 const thumbSvg = (d) => {
   const c = TH.get(d.id);
-  if (c && c.dg === d.diagram && c.img === (d.imageId || d.imageUrl)) return c.html;
+  if (c && c.dg === d.diagram && c.img === (d.imageId || d.imageUrl) && c.zo === zeichnungOffen(d)) return c.html;
   const html = picture(d, 'dg-view dg-th');
-  TH.set(d.id, { dg: d.diagram, img: d.imageId || d.imageUrl, html });
+  TH.set(d.id, { dg: d.diagram, img: d.imageId || d.imageUrl, zo: zeichnungOffen(d), html });
   return html;
 };
 function thumbFertig(d) {
   const c = TH.get(d.id);
-  return c && c.dg === d.diagram && c.img === (d.imageId || d.imageUrl) ? c.html : '';
+  return c && c.dg === d.diagram && c.img === (d.imageId || d.imageUrl) && c.zo === zeichnungOffen(d) ? c.html : '';
 }
 function thumbsFuellen(el) {
   const leer = [...el.querySelectorAll('.bib-th[data-th]')].filter((t) => !t.querySelector('svg,img,.bib-noimg'));
@@ -208,6 +226,30 @@ function verweisHtml(d) {
   const link = (id, t) => (DR.some((x) => x.id === id) ? `<button type="button" class="link" style="padding:0" data-d="open:${esc(id)}">${esc(t || 'Form')}</button>` : esc(t || 'gelöschte Form'));
   return `${a ? `<p class="note bib-var">Variante von ${link(a.id, a.title)} · ${esc(({ sit: 'Grundsituation', raum: 'Raum', stufe: 'Stufe', teil: 'Teil' })[a.art] || '')}: ${esc(a.vorher)} → ${esc(a.nachher)}</p>` : ''}${vars.length ? `<p class="note bib-var">Varianten: ${vars.map((x) => link(x.id, x.title)).join(' · ')}</p>` : ''}`;
 }
+/* Abnahme (11.12.): KI-Formen erst nach Lucas Freigabe fertig */
+function abnahmeHtml(d) {
+  const st = abnahmeOf(d), zo = zeichnungOffen(d), durch = durchOf(d), a = d.abnahme || {};
+  if (st === 'ok') {
+    if (durch === 'selbst') return '';
+    return `<p class="note abn-ok">${icon(IC.ok, 14)} Von dir abgenommen${a.freigegebenAm ? ' am ' + new Date(a.freigegebenAm).toLocaleDateString('de-DE') : ''} <button type="button" class="link" data-d="abn-zurueck">zurücknehmen</button></p>`;
+  }
+  const rest = visible().filter((x) => x.id !== d.id && abnahmeOf(x) === 'offen').length;
+  return `<div class="abn-box${zo ? ' zo' : ''}" role="group" aria-label="Abnahme">
+    <div class="abn-t">${icon(IC.pruefen, 18)} <b>Abnahme offen</b> <small>${esc(DURCH[durch] || 'von der KI erstellt')}</small></div>
+    <p class="note">${zo ? `Die Zeichnung ist offen: aus der Quelle nicht sicher ableitbar oder von dir als falsch markiert. Zeichne sie (links „Zeichnung ${hasDiagram(d) ? 'bearbeiten' : 'anlegen'}“) oder markiere sie als passend.` : 'Prüfe Zeichnung und Text gegen die Quelle. Erst nach deiner Freigabe gilt die Form als fertig.'}</p>
+    <div class="row">
+      <button type="button" class="go narrow" data-d="abn-ok" ${zo ? 'disabled title="Erst die Zeichnung korrigieren oder als passend markieren"' : ''}>Freigeben${rest ? ' und nächste' : ''}</button>
+      ${zo ? `<button type="button" class="ghost" data-d="abn-zok">${hasDiagram(d) ? 'Zeichnung passt doch' : 'Ohne Zeichnung ok'}</button>` : (hasDiagram(d) ? '<button type="button" class="ghost" data-d="abn-zfalsch">Zeichnung falsch</button>' : '')}
+      ${rest ? '<button type="button" class="ghost" data-d="abn-weiter">Später, nächste</button>' : ''}
+      ${rest ? `<span class="abn-rest">${rest} weitere zu prüfen</span>` : ''}
+    </div></div>`;
+}
+function naechsteOffene(id) {
+  const list = visible().sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+  const i = list.findIndex((x) => x.id === id);
+  const n = [...list.slice(i + 1), ...list.slice(0, Math.max(0, i))].find((x) => x.id !== id && abnahmeOf(x) === 'offen');
+  if (n) openDetail(n.id); else toast('Keine weitere Form zu prüfen');
+}
 function einordKurz(d) {
   const t = TEILE.find((x) => x.id === d.part), l = loadId(d), p = TF_PLAYERS.find((x) => x.id === d.players);
   return esc([t && t.name, l && 'Belastung ' + l, ...(d.methods || []).map(methName), p && p.label + ' Spieler', d.raum && d.raum.bezug === 'feld' ? 'mit Raum' : ''].filter(Boolean).join(' · ') || 'Teil, Belastung, Methodik, Spieler, Raum');
@@ -223,13 +265,14 @@ function detail() {
   el.innerHTML = `<div class="bib-d"><button type="button" class="x bib-x" data-d="close" aria-label="Schließen" title="Schließen">×</button>
     <div class="bib-dl">
       <div class="board"><div id="bib-draw">${drawMode ? '' : picture(d)}</div></div>
-      <div class="row">${hasDiagram(d) ? (drawMode ? '<button type="button" class="go narrow" data-d="draw-save">Zeichnung speichern</button><button type="button" class="ghost" data-d="draw-cancel">Abbrechen</button>' : '<button type="button" class="ghost" data-d="draw">Zeichnung bearbeiten</button>') : ''}
+      <div class="row">${drawMode ? '<button type="button" class="go narrow" data-d="draw-save">Zeichnung speichern</button><button type="button" class="ghost" data-d="draw-cancel">Abbrechen</button>' : `<button type="button" class="ghost" data-d="draw">${hasDiagram(d) ? 'Zeichnung bearbeiten' : 'Zeichnung anlegen'}</button>`}
         ${!drawMode ? '<button type="button" class="ghost" data-d="png" title="Als Bild (PNG) für Trainerkollegen">Als Bild</button><button type="button" class="ghost" data-d="pdf" title="Als PDF (A4)">Als PDF</button><button type="button" class="ghost" data-d="variieren" title="Aus dieser Form eine neue bauen: genau eine Sache ändert sich (Grundsituation, Raum, Stufe oder Teil)">Variieren</button><button type="button" class="ghost" data-d="vorlage" title="Selbst bauen: alle Felder und die Zeichnung als Kopie übernehmen und von Hand ändern (ohne KI)">Als Vorlage</button>' : ''}</div>
       ${d.szene ? `<div class="grp"><div class="lbl">Angehängte Szene</div>${(d.szene.shots || []).length ? `<div class="shots">${d.szene.shots.map((s) => `<a class="shot" href="${esc(assetUrl(s))}" target="_blank" rel="noopener"><img src="${esc(assetUrl(s))}" alt="Screenshot"></a>`).join('')}</div>` : ''}
         ${d.szene.text ? `<p class="note">${esc(d.szene.text)}</p>` : ''}${d.szene.lesart?.kurz ? `<p class="note why">${esc(d.szene.lesart.kurz)} ${esc(d.szene.lesart.begruendung || '')}</p>` : ''}</div>` : ''}
     </div>
     <div class="bib-dr">
       <div class="bib-tz">${sternBtn(d, 'bib-stern bib-stern-d')}<input type="text" class="bib-title" id="bib-title" value="${esc(d.title)}" aria-label="Titel"></div>
+      ${abnahmeHtml(d)}
       ${verweisHtml(d)}
       <div class="grp"><div class="lbl">Status</div><div class="row">${STATUS.map((s) => chipb(st === s.id, `data-d="status:${s.id}"`, `${icon(IC[s.id], 15)} ${s.name}`, 'status:' + s.id)).join('')}</div>
         ${(d.nacharbeit || []).length ? `<p class="note why">Offen: ${esc(d.nacharbeit.join(', '))}</p>` : ''}</div>
@@ -316,7 +359,12 @@ function onDlgClick(e) {
   if (k === 'desc-save') { editDesc = false; return save({ description: box().querySelector('#bib-desc').value }); }
   if (k === 'draw') { drawMode = true; return detail(); }
   if (k === 'draw-cancel') { drawMode = false; return detail(); }
-  if (k === 'draw-save') { const dg = ED.get(); drawMode = false; return save({ diagram: dg }); }
+  if (k === 'draw-save') { const dg = ED.get(); drawMode = false; return save({ diagram: dg, ...((abnahmeOf(d) === 'offen' || d.abnahme) && (dg.items || []).length ? zeichnungPatch(d, 'luca') : {}) }); }
+  if (k === 'abn-ok') { const id = d.id; return save(freigabePatch(d)).then(() => { toast('Abgenommen'); naechsteOffene(id); }); }
+  if (k === 'abn-weiter') return naechsteOffene(d.id);
+  if (k === 'abn-zurueck') return save(zuruecknehmenPatch(d));
+  if (k === 'abn-zfalsch') return save(zeichnungPatch(d, 'offen'));
+  if (k === 'abn-zok') return save(zeichnungPatch(d, hasDiagram(d) ? 'ki' : null));
   if (k === 'png' || k === 'pdf') return exportiere(k, x);
   if (k === 'open') return openDetail(x.dataset.d.slice(5));
   if (k === 'vorlage') { const von = DR.find((y) => y.id === d.id) || d; if (!breit() && dlg.open) dlg.close(); return window.__ws && window.__ws.selbstAus && window.__ws.selbstAus(von); }
@@ -349,6 +397,7 @@ function onClick(e) {
 function oeffneWennDa(id) { if (DR.some((x) => x.id === id)) openDetail(id); else warteAuf = id; }
 export function mountBibliothek(host) {
   root = host;
+  if (!document.getElementById('css-abnahme')) { const l = document.createElement('link'); l.id = 'css-abnahme'; l.rel = 'stylesheet'; l.href = new URL('../css/abnahme.css', import.meta.url).href; document.body.appendChild(l); }
   root.addEventListener('click', onClick);
   subscribe('drills', (docs) => { DR = docs; render(); if (warteAuf && DR.some((x) => x.id === warteAuf)) { const id = warteAuf; warteAuf = null; openDetail(id); } });
   initVariieren();

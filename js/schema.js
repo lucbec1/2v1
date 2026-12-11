@@ -1,5 +1,6 @@
 // Datenmodell der Form (drills, schema 2). Reines JS ohne DOM: wird von der App, der Migration und den Skills benutzt.
 import { LOESUNGEN, loesungById } from '../data/loesungen.js';
+import { abnahmeFehler } from './abnahme.js';
 
 export const SCHEMA_VERSION = 2;
 export const STATUS = ['entwurf', 'erprobt', 'nacharbeit'];
@@ -57,6 +58,7 @@ export function validateForm(d) {
   for (const c of d.coaching || []) if (!loesungById(c.id)) errors.push(`Lösung ${c.id} unbekannt`);
   if (d.stufe != null && !(d.stufe >= 1 && d.stufe <= 4)) errors.push('stufe ∉ 1..4');
   if (d.def != null && !(d.def >= 1 && d.def <= 4)) errors.push('def ∉ 1..4');
+  errors.push(...abnahmeFehler(d.abnahme));
 
   const unique = [...new Set(gruende)];
   if (d.status !== 'nacharbeit' && unique.length) errors.push(`Gründe offen (${unique.join(', ')}), aber status ≠ nacharbeit`);
