@@ -2,3 +2,4 @@
 # Format: <version> <datum> <was> | Rückweg <vorherige version>
 # Der Commit, der eine Zeile hier anhängt, ist der Live-Stand dieser Version.
 1796991869-764e 2026-12-11 Repo-Start, Live-Stand übernommen
+1797010903-72bb 2026-12-11 Abnahme für KI-Formen (zu prüfen, Freigabe in der Bibliothek) | Rückweg 1796991869-764e
