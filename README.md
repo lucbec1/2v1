@@ -41,8 +41,8 @@ Datenbank-Sammlungen (liegen NUR im Artefakt, nie im Repo): siehe [docs/datenmod
 1. Branch von `main` anlegen, dort ändern und committen.
 2. Testen (siehe unten), dann per Pull Request oder Merge nach `main`.
 3. **Nur aus `main` veröffentlichen.** Ablauf in [docs/deploy.md](docs/deploy.md):
-   `scripts/geaendert.sh` nennt die geänderten App-Dateien seit dem letzten Live-Tag, diese mit `publish_files` (`mode: patch`) aufs Artefakt, danach die neue Versions-ID als Tag `live/<version>` setzen.
-4. Rückweg: `git checkout live/<alte-version> -- <dateien>` und erneut patchen, oder das Artefakt auf die alte Version zurücksetzen.
+   `scripts/geaendert.sh` nennt die geänderten App-Dateien seit der letzten Veröffentlichung, diese mit `publish_files` (`mode: patch`) aufs Artefakt, danach die neue Versions-ID als Zeile in `LIVE` committen.
+4. Rückweg: Commit der alten Version über `git log -- LIVE` finden, `git checkout <commit> -- <dateien>` und erneut patchen.
 
 ## Testen
 

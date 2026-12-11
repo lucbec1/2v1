@@ -5,7 +5,7 @@ Sprache: Deutsch. Nutzer: Luca (Trainer). App = Claude-Artefakt `0a3e850e-a696-4
 ## Arbeitsweise
 
 - **Immer im Repo arbeiten.** Keine Kopien in Projektordnern als Arbeitsstand; Code-Änderungen gehören auf einen Branch und dann nach `main`.
-- **Nur aus `main` veröffentlichen**, nur geänderte Dateien, `publish_files` mit `mode: patch`. Ablauf: [docs/deploy.md](docs/deploy.md). Nach jedem Deploy Tag `live/<version>` setzen.
+- **Nur aus `main` veröffentlichen**, nur geänderte Dateien, `publish_files` mit `mode: patch`. Ablauf: [docs/deploy.md](docs/deploy.md). Nach jedem Deploy die Versions-ID als Zeile in `LIVE` committen (Tags lassen sich nicht pushen).
 - Vor dem Deploy Live-Stand mit `scripts/vergleich.sh` prüfen; weicht Live vom letzten Tag ab, erst ins Repo holen.
 - Mehrere Threads arbeiten parallel: eigener Branch je Thread, vor dem Merge `main` frisch holen, Konflikte im Repo lösen – nicht durch Überschreiben auf dem Artefakt.
 - Luca hat stehend erlaubt: selbstständig fortsetzen, ohne Freigaben sofort veröffentlichen, nicht auf manuelle Tests warten. Wo möglich parallelisieren; sonst Review-Schleifen (Nutzbarkeit, Funktion, Design) einbauen.
